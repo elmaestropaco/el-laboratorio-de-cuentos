@@ -29,17 +29,8 @@ Aplicación web educativa para generar retos de escritura/oralidad con dinámica
 1. Abrir `index.html` directamente en el navegador.
 2. Para evitar restricciones del navegador en algunos entornos, se puede servir con un servidor estático.
 
-## Publicar en GitHub Pages
-
-1. Sube este repositorio a GitHub.
-2. Ve a `Settings > Pages`.
-3. En `Build and deployment`, selecciona:
-   - `Source: Deploy from a branch`
-   - `Branch: main` (o la rama que uses)
-   - Carpeta: `/ (root)`
-4. Guarda y espera el enlace público.
-
 ## Notas
 
 - La mayoría de configuraciones se guardan en `localStorage` del navegador (historial, banco, rúbrica, sonido, fuente, tema).
 - La exportación PDF usa el diálogo de impresión del navegador para “Guardar como PDF”.
+
