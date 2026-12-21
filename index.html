@@ -10,53 +10,39 @@
   <link rel="icon" type="image/png" sizes="96x96" href="assets/branding/favicon-96x96.png" />
   <link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png" />
   <link rel="manifest" href="assets/branding/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    window.__gaMeasurementId = "G-YDXC6GK3VE";
-  </script>
 </head>
 <body class="with-floating-theme">
-  <div class="theme-panel theme-floating" aria-label="Selector de tema">
-    <div class="theme-label">Modo</div>
-    <div class="theme-icons">
-      <button class="btn-theme js-theme" data-theme="light" style="background:#ffa7f5;" title="Tema claro">☀️</button>
-      <button class="btn-theme js-theme" data-theme="default" style="background:#f700ff;" title="Tema neón">🧪</button>
-      <button class="btn-theme js-theme" data-theme="dark" style="background:#1a1030;" title="Tema oscuro">🌙</button>
-    </div>
-  </div>
-
   <main class="container">
-    <header class="hero-head">
-      <img src="assets/branding/favicon.svg" alt="Logo" class="hero-logo-left" />
-      <div class="topbar">
-        <h1 class="app-title">EL LABORATORIO DE CUENTOS</h1>
+    <nav>
+      <button id="helpBtn">Cómo funciona</button>
+      <button id="fullscreenBtn">⛶ Pizarra</button>
+      <button id="fontToggleBtn">Letra escolar</button>
+      <div class="themes" aria-label="Tema">
+        <button class="js-theme" data-theme="light" title="Claro">☀</button>
+        <button class="js-theme" data-theme="default" title="Neón">🧪</button>
+        <button class="js-theme" data-theme="dark" title="Oscuro">☾</button>
       </div>
-      <p class="subtitle">Generador de retos de escritura y oralidad con estilo laboratorio.</p>
-      <p class="subtitle-note">✨ Hasta 100.000.000 de historias posibles. ✨</p>
-      <div class="hero-actions">
-        <button id="helpBtn" class="btn-mini" type="button">❓ Cómo funciona</button>
-        <button id="fullscreenBtn" class="btn-mini" type="button">📺 Pizarra</button>
-        <button id="fontToggleBtn" class="btn-mini" type="button">✍️ Letra escolar</button>
-        <button id="pdfBtn" class="btn-mini" type="button">📄 PDF</button>
-        <button id="copyBtn" class="btn-mini" type="button">📋 Copiar reto</button>
-      </div>
+    </nav>
+    <header>
+      <img src="assets/branding/logo.svg" alt="" width="90" height="90">
+      <div><h1>El laboratorio <span>de cuentos</span></h1>
+      <p>Combina las pistas e inventa tu historia en voz alta o por escrito.</p></div>
     </header>
-
-    <section class="panel" aria-label="Configuración del reto">
+    <section class="panel settings" aria-label="Configuración del reto">
       <div class="select-group">
         <label class="select-item" for="levelSelect">
           <span class="select-label">Curso</span>
           <select id="levelSelect">
-            <option value="mix_all">🎲 Modo loco (mezcla todos los cursos)</option>
+            <option value="mix_all">Modo loco · Todos los cursos</option>
             <option value="semillas">1º-2º Primaria</option>
             <option value="brotes">3º-4º Primaria</option>
             <option value="ramas">5º-6º Primaria</option>
             <option value="arboles">1º-2º ESO</option>
           </select>
-          <p id="levelHint" class="mini-help no-wrap hidden">Modo loco: mezcla protagonistas, escenarios y tercera columna de todos los cursos.</p>
+        </label>
+        <label><span class="select-label">Dificultad</span>
+          <select id="difficulty"><option value="short">Ideas cortas</option><option value="long">Retos largos</option></select>
         </label>
 
         <label class="select-item" for="timerSelect">
@@ -72,7 +58,7 @@
           </select>
         </label>
 
-        <label class="select-item hidden" for="customTimerMin" id="customTimerWrap">
+        <div class="select-item hidden" id="customTimerWrap">
           <span class="select-label">Tiempo personalizado</span>
           <div class="custom-time-grid">
             <label class="inline-time-field" for="customTimerMin">Min
@@ -82,13 +68,13 @@
               <input id="customTimerSec" type="number" min="0" max="59" step="1" value="0" />
             </label>
           </div>
-        </label>
+        </div>
       </div>
-
       <div class="toggles">
-        <label><input id="wildcardToggle" type="checkbox" /> Activar comodín</label>
-        <label><input id="autoTimerToggle" type="checkbox" checked /> Iniciar cronómetro tras generar</label>
-        <label><input id="muteToggle" type="checkbox" /> Silenciar sonidos</label>
+        <small id="levelHint">El modo loco mezcla pistas de todos los cursos.</small>
+        <label><input id="wildcardToggle" type="checkbox" /> Comodín</label>
+        <label><input id="autoTimerToggle" type="checkbox" checked /> Inicio automático</label>
+        <label><input id="muteToggle" type="checkbox" /> Silenciar</label>
       </div>
     </section>
 
@@ -119,11 +105,15 @@
         </article>
       </div>
 
-      <button id="generateBtn" class="btn-main" type="button">⚡ GENERAR HISTORIA</button>
+      <button id="generateBtn" class="btn-main" type="button">🎲 Generar historia</button>
+      <div class="tools">
+        <button id="copyBtn">📋 Copiar reto</button>
+        <button id="pdfBtn">📄 Ficha PDF</button>
+      </div>
       <button id="generateKeepTimerBtn" class="btn-mini" type="button">🧪 Nuevo reto sin reiniciar cronómetro</button>
     </section>
 
-    <section class="panel timer-panel" aria-live="polite">
+    <section class="panel timer-panel" hidden aria-live="polite">
       <h3>⏱️ Cronómetro</h3>
       <div class="timer-display-wrap">
         <div id="timerDisplay" class="timer-display">00:00</div>
@@ -135,6 +125,7 @@
         <div class="progress-fill" id="progressBar"></div>
       </div>
       <div class="timer-actions">
+        <button id="startTimerBtn">▶ Iniciar</button>
         <button id="pauseTimerBtn" class="btn-mini" type="button" disabled>⏸️ Pausar</button>
         <button id="resumeTimerBtn" class="btn-mini" type="button" disabled>▶️ Continuar</button>
         <button id="resetTimerBtn" class="btn-mini" type="button" disabled>🔄 Reiniciar</button>
@@ -142,7 +133,26 @@
       </div>
     </section>
 
-    <details class="panel collapsible" open>
+    <details class="panel collapsible" id="classPanel">
+      <summary>🎒 Retos para toda la clase</summary>
+      <p>Usa el curso, la dificultad y el comodín seleccionados arriba. Las pistas fijadas se comparten con toda la clase.</p>
+      <form id="classForm">
+        <label>Número de alumnos <input type="number" id="classCount" min="1" max="100" required value="25"></label>
+        <button id="distribute">Repartir retos</button>
+      </form>
+      <p id="classStatus" role="status"></p>
+      <div id="classResult" hidden>
+        <div class="tools">
+          <button id="classListPdf">📋 Lista en PDF</button>
+          <button id="classSheetsPdf">📄 Todas las fichas</button>
+          <button id="classClear">Borrar reparto</button>
+        </div>
+        <div id="classList"></div>
+      </div>
+    </details>
+    <div id="batchPrint" hidden></div>
+
+    <details class="panel collapsible">
       <summary>🧠 Historial rápido (últimos 10)</summary>
       <div class="history-actions">
         <button id="clearHistoryBtn" class="btn-mini danger" type="button">🧹 Vaciar historial</button>
@@ -156,7 +166,7 @@
     </details>
 
     <details class="panel collapsible">
-      <summary>🧪 Banco editable (local)</summary>
+      <summary>🧪 Banco de ideas · <span id="bankMode"></span></summary>
       <p class="mini-help">Sirve para añadir palabras propias en este dispositivo. No se sube a Internet.</p>
       <div class="select-group">
         <label class="select-item" for="bankLevelSelect">
@@ -173,8 +183,8 @@
           <select id="bankCategorySelect">
             <option value="protagonista">Protagonista</option>
             <option value="escenario">Escenario</option>
-            <option value="tercero">Tercera columna</option>
-            <option value="comodin">Comodín</option>
+            <option value="tercero">Objeto o conflicto</option>
+            <option value="comodin">Comodín (todos los cursos)</option>
           </select>
         </label>
       </div>
@@ -218,8 +228,9 @@
     </details>
 
     <section class="teacher-sheet" id="teacherSheet" aria-label="Plantilla para ficha">
-      <img src="assets/branding/web-app-manifest-192x192.png" alt="Logo del laboratorio" class="sheet-logo" />
+      <img src="assets/branding/logo.svg" alt="Logo del laboratorio" class="sheet-logo" />
       <h2>Reto del Laboratorio de Cuentos</h2>
+      <p>Nombre _____________________________________ Fecha ______________</p>
       <p><strong>Curso:</strong> <span id="sheetNivel">-</span></p>
       <p><strong>Protagonista:</strong> <span id="sheetProtagonista">-</span></p>
       <p><strong>Escenario:</strong> <span id="sheetEscenario">-</span></p>
@@ -237,10 +248,11 @@
   <dialog id="helpDialog" class="help-dialog">
     <h3>Cómo funciona</h3>
     <ol>
-      <li>Selecciona curso y cronómetro.</li>
-      <li>Pulsa GENERAR para obtener protagonista, escenario y tercera columna.</li>
+      <li>Elige curso y dificultad. Prueba Ideas cortas para un cuento de tres frases.</li>
+      <li>Presenta al personaje, cuenta qué sucede en ese lugar y usa la última pista para cerrar la historia.</li>
       <li>Bloquea columnas con 🔒 para conservar partes.</li>
       <li>Activa comodín si quieres un reto extra.</li>
+      <li>En «Retos para toda la clase» puedes repartir pistas distintas y guardar las fichas juntas o por separado.</li>
       <li>Usa PDF para sacar la ficha con líneas y rúbrica.</li>
     </ol>
     <button id="helpCloseBtn" class="btn-mini" type="button">Cerrar</button>
@@ -251,17 +263,10 @@
   </div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite">✅ Copiado</div>
 
-  <div id="cookieBanner" class="cookie-banner hidden" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
-    <p>
-      Usamos cookies de analítica para mejorar esta web.
-      Puedes aceptar o rechazar su uso.
-    </p>
-    <div class="cookie-actions">
-      <button id="cookieAcceptBtn" class="btn-mini" type="button">Aceptar</button>
-      <button id="cookieRejectBtn" class="btn-mini danger" type="button">Rechazar</button>
-    </div>
-  </div>
-
+  <aside class="cookie-banner hidden" id="cookieBanner" aria-label="Cookies">
+    <span>¿Aceptas cookies de Google Analytics para medir las visitas? Puedes usar la web sin ellas.</span>
+    <button id="cookieRejectBtn">Rechazar</button><button id="cookieAcceptBtn">Aceptar</button>
+  </aside>
   <footer class="site-footer">
     <div class="footer-main">
       <strong>Profe Paco</strong>
@@ -274,9 +279,11 @@
       <a href="https://tecnologiayeducacion.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
       <a href="mailto:pacoserrano.edu@gmail.com">Contacto</a>
     </div>
-    <div class="footer-note">Herramienta educativa de uso orientativo.</div>
+    <button id="cookies">Cookies</button><div class="footer-note">Herramienta educativa de uso orientativo.</div>
   </footer>
 
+  <script src="ideas.js"></script>
   <script src="app.js"></script>
+  <script src="clase.js"></script>
 </body>
 </html>
