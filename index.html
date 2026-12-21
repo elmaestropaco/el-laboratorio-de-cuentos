@@ -31,6 +31,9 @@
     </header>
     <section class="panel settings" aria-label="Configuración del reto">
       <div class="select-group">
+        <label><span class="select-label">Formato de pistas</span>
+          <select id="visualMode"><option value="normal">Texto habitual</option><option value="both">Imagen y texto</option><option value="images">Solo imágenes</option></select>
+        </label>
         <label class="select-item" for="levelSelect">
           <span class="select-label">Curso</span>
           <select id="levelSelect">
@@ -71,6 +74,7 @@
         </div>
       </div>
       <div class="toggles">
+        <small id="visualHint" hidden>Las imágenes usan un banco propio común a todos los cursos.</small>
         <small id="levelHint">El modo loco mezcla pistas de todos los cursos.</small>
         <label><input id="wildcardToggle" type="checkbox" /> Comodín</label>
         <label><input id="autoTimerToggle" type="checkbox" checked /> Inicio automático</label>
@@ -78,6 +82,53 @@
       </div>
     </section>
 
+    <div class="activities">
+    <details class="panel collapsible" id="classPanel">
+      <summary>Retos de clase</summary>
+      <p>El reparto usa las opciones del generador. Las pistas fijadas se comparten con toda la clase.</p>
+      <form id="classForm">
+        <label>Número de alumnos <input type="number" id="classCount" min="1" max="100" required value="25"></label>
+        <button id="distribute">Repartir retos</button>
+      </form>
+      <p id="classStatus" role="status"></p>
+      <div id="classResult" hidden>
+        <div class="tools">
+          <button id="classListPdf">📋 Lista en PDF</button>
+          <button id="classSheetsPdf">📄 Todas las fichas</button>
+          <button id="classClear">Borrar reparto</button>
+        </div>
+        <div id="classList"></div>
+      </div>
+    </details>
+    <details class="panel collapsible" id="chainPanel">
+      <summary>Historia encadenada</summary>
+      <p>Partid del protagonista y el escenario de las ruletas. Cada persona añade una frase con su pista. Podéis escribirla o contarla en voz alta.</p>
+      <form class="tools" id="chainForm">
+        <label>Turnos <input id="turns" type="number" min="2" max="100" required value="6"></label>
+        <button id="chainStart">Empezar historia</button>
+      </form>
+      <div id="chainGame" hidden>
+        <div id="chainBase"></div>
+        <p id="turnTitle" role="status"></p>
+        <div id="chainClue"></div>
+        <div id="contribution">
+          <textarea id="sentence" rows="2" aria-label="Tu frase" placeholder="Escribe tu frase o deja el espacio en blanco si juegas en voz alta"></textarea>
+          <button id="advance">Pasar turno</button>
+        </div>
+        <ol id="story"></ol>
+      </div>
+    </details>
+    <details class="panel collapsible" id="sheetPanel">
+      <summary>Personalizar ficha</summary>
+      <p>Estos ajustes y la letra activa se aplican tanto a la ficha actual como a las de clase.</p>
+      <div class="tools">
+        <label>Líneas para escribir <select id="lineCount"><option>0</option><option>4</option><option>8</option><option selected>12</option><option>16</option></select></label>
+        <label><input id="drawing" type="checkbox"> Espacio para dibujar</label>
+        <label><input id="includeRubric" type="checkbox" checked> Incluir rúbrica</label>
+        <button id="sheetPrint">Ficha actual en PDF</button>
+      </div>
+    </details>
+    </div>
     <section class="machine" aria-label="Generador de historias">
       <div class="slots" id="slots">
         <article class="slot" data-slot="protagonista">
@@ -133,23 +184,7 @@
       </div>
     </section>
 
-    <details class="panel collapsible" id="classPanel">
-      <summary>🎒 Retos para toda la clase</summary>
-      <p>Usa el curso, la dificultad y el comodín seleccionados arriba. Las pistas fijadas se comparten con toda la clase.</p>
-      <form id="classForm">
-        <label>Número de alumnos <input type="number" id="classCount" min="1" max="100" required value="25"></label>
-        <button id="distribute">Repartir retos</button>
-      </form>
-      <p id="classStatus" role="status"></p>
-      <div id="classResult" hidden>
-        <div class="tools">
-          <button id="classListPdf">📋 Lista en PDF</button>
-          <button id="classSheetsPdf">📄 Todas las fichas</button>
-          <button id="classClear">Borrar reparto</button>
-        </div>
-        <div id="classList"></div>
-      </div>
-    </details>
+
     <div id="batchPrint" hidden></div>
 
     <details class="panel collapsible">
@@ -230,12 +265,13 @@
     <section class="teacher-sheet" id="teacherSheet" aria-label="Plantilla para ficha">
       <img src="assets/branding/logo.svg" alt="Logo del laboratorio" class="sheet-logo" />
       <h2>Reto del Laboratorio de Cuentos</h2>
-      <p>Nombre _____________________________________ Fecha ______________</p>
+      <p>Nombre __________________________ Fecha __________</p>
       <p><strong>Curso:</strong> <span id="sheetNivel">-</span></p>
       <p><strong>Protagonista:</strong> <span id="sheetProtagonista">-</span></p>
       <p><strong>Escenario:</strong> <span id="sheetEscenario">-</span></p>
       <p><strong id="sheetThirdLabel">Objeto clave:</strong> <span id="sheetTercero">-</span></p>
       <p id="sheetComodinWrap"><strong>Comodín:</strong> <span id="sheetComodin">-</span></p>
+      <div class="drawing" hidden>Mi dibujo</div>
       <div class="writing-lines" id="sheetLines" aria-hidden="true"></div>
       <h3>Rúbrica</h3>
       <table class="rubric-table sheet-rubric">
@@ -269,7 +305,7 @@
   </aside>
   <footer class="site-footer">
     <div class="footer-main">
-      <strong>Profe Paco</strong>
+      <strong>El maestro Paco</strong>
       <span> | </span>
       <span>© 2026 Francisco Serrano Jiménez. Todos los derechos reservados.</span>
     </div>
@@ -280,10 +316,13 @@
       <a href="mailto:pacoserrano.edu@gmail.com">Contacto</a>
     </div>
     <button id="cookies">Cookies</button><div class="footer-note">Herramienta educativa de uso orientativo.</div>
+    <small>Ilustraciones de Twitter y colaboradores de <a href="https://github.com/jdecked/twemoji">Twemoji</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
   </footer>
 
   <script src="ideas.js"></script>
+  <script src="ilustraciones.js"></script>
   <script src="app.js"></script>
   <script src="clase.js"></script>
+  <script src="actividades.js"></script>
 </body>
 </html>

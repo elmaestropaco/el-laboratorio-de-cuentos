@@ -11,7 +11,7 @@ function drawGroup(count) {
   if (state.wildcardEnabled) keys.push("comodin");
   const pools = keys.map(key => {
     if (state.locked[key]) return [state.values[key]];
-    return [...new Set(key === "comodin" ? state.wildcards : level[key])];
+    return [...new Set(key === "comodin" ? currentWildcards() : level[key])];
   });
   const capacity = pools.reduce((size, pool) => size * pool.length, 1);
   if (capacity < count) return null;
@@ -28,7 +28,8 @@ function drawGroup(count) {
     });
   });
   return {
-    course: level.title + " · " + el.difficulty.selectedOptions[0].text,
+    mode: visualMode.value,
+    course: illustrated() ? level.title : level.title + " · " + el.difficulty.selectedOptions[0].text,
     labels: ["Protagonista", "Escenario", level.label3, "Comodín"].slice(0, keys.length),
     rows
   };
@@ -55,7 +56,7 @@ function showGroup() {
     row.forEach((value, j) => {
       const cell = tr.insertCell();
       cell.dataset.label = group.labels[j];
-      cell.textContent = value;
+      putPicture(cell, value, group.mode);
     });
     const button = document.createElement("button");
     button.textContent = "PDF";
@@ -74,7 +75,7 @@ function writingSheet(row, index) {
   sheet.querySelector("#sheetThirdLabel").textContent = group.labels[2] + ":";
   sheet.querySelector("#sheetComodinWrap").classList.toggle("hidden", row.length < 4);
   const fields = ["sheetProtagonista", "sheetEscenario", "sheetTercero", "sheetComodin"];
-  row.forEach((text, i) => sheet.querySelector("#" + fields[i]).textContent = text);
+  row.forEach((text, i) => putPicture(sheet.querySelector("#" + fields[i]), text, group.mode));
   sheet.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
   return sheet;
 }
@@ -95,7 +96,7 @@ function printGroup(mode, index) {
   }
   output.hidden = false;
   document.body.classList.add("printing-group");
-  window.print();
+  openPdfPrintWindow();
 }
 
 window.addEventListener("afterprint", () => {

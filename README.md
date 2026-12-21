@@ -8,9 +8,16 @@ Con **Ideas cortas** cada pista del banco inicial tiene entre una y cuatro palab
 
 **Retos largos** conserva las propuestas originales y las ediciones anteriores del mismo navegador. Cada dificultad guarda su propio banco. Los comodines se comparten entre los cursos de esa dificultad.
 
-## Retos para toda la clase
+## Actividades y fichas
 
-Selecciona curso, dificultad y comodín. Si quieres que toda la clase comparta una pista, fíjala con el candado. Abre **Retos para toda la clase**, indica de 1 a 100 alumnos y pulsa **Repartir retos**. Se guarda el último reparto en este navegador, sin nombres.
+- **Formato de pistas** ofrece texto habitual o un banco común de 84 ilustraciones con o sin texto. Cambia entre las dos vistas ilustradas sin volver a sortear.
+- **Historia encadenada** parte de las pistas actuales. Elige de 2 a 100 turnos. Añade una frase por turno o avanza sin escribir para participar oralmente. El relato solo se conserva en esta pestaña hasta recargar o empezar otro.
+- **Personalizar ficha** permite elegir entre 0, 4, 8, 12 y 16 líneas, añadir un dibujo y mostrar u ocultar la rúbrica. La letra activa se usa en los PDF.
+- Las ilustraciones de [Twemoji](https://github.com/jdecked/twemoji), de Twitter y colaboradores, se distribuyen en ilustraciones.js bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No requieren conexión.
+
+## Retos de clase
+
+Selecciona curso, dificultad y comodín. Si quieres que toda la clase comparta una pista, fíjala con el candado. Abre **Retos de clase**, indica de 1 a 100 alumnos y pulsa **Repartir retos**. Se guarda el último reparto en este navegador, sin nombres.
 
 - **Lista en PDF** reúne los números y las pistas del grupo.
 - **Todas las fichas** prepara una ficha por alumno con espacio de escritura y la rúbrica actual.

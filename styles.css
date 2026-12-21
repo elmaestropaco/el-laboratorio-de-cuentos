@@ -738,3 +738,40 @@ a {
   #batchPrint .line {height:7.5mm}
   #batchPrint .sheet-rubric {break-inside:avoid}
 }
+
+.activities {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:16px 0;
+}
+.activities details {margin:0; border-color:color-mix(in srgb,var(--pink) 45%,var(--border))}
+.activities details[open] {grid-column:1/-1;padding-bottom:18px}
+.activities summary {color:var(--pink)}
+.activities p {margin:12px 0}
+#turns {width:5rem}
+#story {overflow-wrap:anywhere;max-height:16rem;overflow:auto}
+#chainBase {display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+#chainGame {text-align:center;margin-top:16px}
+#chainClue {font-size:1.55rem;font-weight:800}
+.handwriting-mode :is(#chainBase,#chainClue,#sentence,#story) {font:1.8rem/1.2 Escolar,cursive}
+.clue-img {display:block;width:94px;margin:0 auto 6px}
+td .clue-img,#chainBase .clue-img {width:48px}
+@media screen and (max-width:900px) {
+  .activities {grid-template-columns:1fr;gap:6px}
+  .activities summary {padding:10px 0}
+  .clue-img {width:62px}
+}
+@media print {
+  body.with-floating-theme {font:12pt/1.1 Nunito,sans-serif}
+  .handwriting-mode :is(.teacher-sheet,#batchPrint) {font:16pt/1.05 Escolar,Nunito,sans-serif}
+  .handwriting-mode table {font:13pt/1.05 Escolar,Nunito,sans-serif}
+  .teacher-sheet h2 {margin:0;font-size:1.3em}
+  .teacher-sheet p {margin:1mm 0}
+  .teacher-sheet h3 {margin:3mm 0 1mm}
+  .teacher-sheet :is(td,th) {padding:1mm}
+  .drawing {border:1px solid #888;height:38mm;padding:2mm;margin-top:2mm}
+  .teacher-sheet .line,#batchPrint .line {height:var(--spacing)}
+  .clue-img {display:inline-block;width:10mm;vertical-align:middle;margin:0 2mm}
+  td .clue-img {width:7mm}
+}

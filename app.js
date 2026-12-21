@@ -411,7 +411,30 @@ function getMixedLevelData() {
   return merged;
 }
 
+const visualMode = document.getElementById("visualMode");
+function illustrated() {
+  return visualMode.value !== "normal";
+}
+
+function currentWildcards() {
+  return illustrated() ? illustratedBank.comodin : state.wildcards;
+}
+
+function putPicture(node, value, mode) {
+  if (!mode || mode === "normal" || !Object.hasOwn(pictures, value)) {
+    node.textContent = value;
+    return;
+  }
+  const image = new Image();
+  image.src = pictures[value];
+  image.alt = mode === "images" ? value : "";
+  image.className = "clue-img";
+  node.replaceChildren(image);
+  if (mode === "both") node.append(value);
+}
+
 function getCurrentLevelData() {
+  if (illustrated()) return {...illustratedBank, title: "Pistas ilustradas", label3: "Objeto clave"};
   if (state.level === "mix_all") return getMixedLevelData();
   return state.bank[state.level];
 }
@@ -421,7 +444,7 @@ function updateLevelLabels() {
   const thirdLabel = current.label3;
   el.labels.tercero.textContent = thirdLabel;
   el.sheet.thirdLabel.textContent = `${thirdLabel}:`;
-  el.levelHint.classList.toggle("hidden", state.level !== "mix_all");
+  el.levelHint.classList.toggle("hidden", illustrated() || state.level !== "mix_all");
 }
 
 function updateWildcardVisibility() {
@@ -430,7 +453,7 @@ function updateWildcardVisibility() {
   el.wildcardSlot.setAttribute("aria-hidden", String(!enabled));
   el.slots.classList.toggle("with-wildcard", enabled);
 
-  if (enabled && state.values.comodin === "Desactivado") state.values.comodin = randomFrom(state.wildcards);
+  if (enabled && state.values.comodin === "Desactivado") state.values.comodin = randomFrom(currentWildcards());
   if (!enabled) {
     state.values.comodin = "Desactivado";
     state.locked.comodin = false;
@@ -465,16 +488,16 @@ function buildPrompt() {
 
 function renderSheet() {
   el.sheet.nivel.textContent = getCurrentLevelData().title;
-  el.sheet.protagonista.textContent = displayValue("protagonista", state.values.protagonista);
-  el.sheet.escenario.textContent = displayValue("escenario", state.values.escenario);
-  el.sheet.tercero.textContent = displayValue("tercero", state.values.tercero);
-
+  for (const key of Object.keys(el.values)) {
+    putPicture(el.sheet[key], state.values[key], visualMode.value);
+  }
   const showWildcard = state.wildcardEnabled && state.values.comodin !== "Desactivado";
   el.sheet.comodinWrap.classList.toggle("hidden", !showWildcard);
-  el.sheet.comodin.textContent = displayValue("comodin", state.values.comodin);
+
 }
 
 function paintCard(key, value) {
+  if (illustrated()) return putPicture(el.values[key], value, visualMode.value);
   const icon = document.createElement("span");
   icon.className = "picture";
   icon.setAttribute("aria-hidden", "true");
@@ -497,7 +520,7 @@ function preview() {
   const level = getCurrentLevelData();
   for (const key of Object.keys(state.locked)) {
     state.locked[key] = false;
-    state.values[key] = key === "comodin" ? state.wildcards[0] : level[key][0];
+    state.values[key] = key === "comodin" ? currentWildcards()[0] : level[key][0];
   }
   updateLevelLabels();
   updateWildcardVisibility();
@@ -827,7 +850,7 @@ function getSpinTargets() {
 }
 
 function roll(key, duration, level) {
-  const pool = key === "comodin" ? state.wildcards : level[key];
+  const pool = key === "comodin" ? currentWildcards() : level[key];
   const result = randomDifferent(pool, state.values[key]);
   const slot = getSlotElement(key);
   slot.classList.add("rolling");
@@ -864,7 +887,7 @@ async function spinAndGenerate({resetTimer = true} = {}) {
   if (!targets.length) return showToast("Suelta al menos una pista para generar otra.");
   if (resetTimer && state.autoTimer && !validTime()) return;
   const controls = [el.generateBtn, el.generateKeepTimerBtn, document.getElementById("distribute"), el.pdfBtn, el.copyBtn,
-    el.levelSelect, el.difficulty, el.wildcardToggle, el.timerSelect, el.startBtn,
+    visualMode, document.getElementById("chainStart"), document.getElementById("sheetPrint"), el.levelSelect, el.difficulty, el.wildcardToggle, el.timerSelect, el.startBtn,
     el.bank.saveBtn, el.bank.resetBtn, el.customTimerMin, el.customTimerSec];
   state.isSpinning = true;
   controls.forEach(control => control.disabled = true);
@@ -890,6 +913,7 @@ async function spinAndGenerate({resetTimer = true} = {}) {
     stopEngineSound();
     state.isSpinning = false;
     controls.forEach(control => control.disabled = false);
+    el.levelSelect.disabled = el.difficulty.disabled = illustrated();
     renderLocks();
     el.generateBtn.textContent = "🎲 Generar historia";
   }
@@ -931,7 +955,7 @@ function saveEditorToState() {
 
   saveBank();
   loadEditorFromState();
-  if (!state.locked[category] && (category === "comodin" ? state.wildcardEnabled : state.level === level)) {
+  if (!illustrated() && !state.locked[category] && (category === "comodin" ? state.wildcardEnabled : state.level === level)) {
     state.values[category] = values[0];
     renderValues();
   }
@@ -1012,7 +1036,9 @@ function resetRubricDefaults() {
   renderRubric();
 }
 
-function openPdfPrintWindow() {
+async function openPdfPrintWindow() {
+  await document.fonts.load(state.handwriting ? "16pt Escolar" : "12pt Nunito");
+  await Promise.all([...document.querySelectorAll("main img")].map(img => img.decode().catch(() => {})));
   window.print();
 }
 
@@ -1198,7 +1224,7 @@ function init() {
   loadBank();
   loadRubric();
   loadHistory();
-  buildWritingLines(16);
+
   preview();
   renderHistory();
   renderRubric();
