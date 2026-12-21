@@ -4,6 +4,8 @@ Esta carpeta contiene los recursos de identidad visual de la app.
 
 ## Archivos
 
+- `logo.svg` y `Logo.png` (1024 px)
+
 - `favicon.ico`
 - `favicon.svg`
 - `favicon-96x96.png`
@@ -15,7 +17,7 @@ Esta carpeta contiene los recursos de identidad visual de la app.
 ## Uso en la web
 
 - Favicon y manifest se enlazan desde `index.html`.
-- El logo de la ficha/PDF usa `web-app-manifest-192x192.png`.
+- La cabecera y las fichas usan `logo.svg`.
 
 ## Recomendación
 
